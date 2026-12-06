@@ -200,12 +200,25 @@ public static class PanelBuilder
         return img;
     }
 
+    // Borde de 4 líneas finas (no tapa el fondo semitransparente)
     static void AddBorder(GameObject go, Color color)
     {
-        Outline outline = go.AddComponent<Outline>();
-        outline.effectColor = color;
-        outline.effectDistance = new Vector2(1.5f, -1.5f);
-        outline.useGraphicAlpha = false;
+        RectTransform rt = go.GetComponent<RectTransform>();
+        Edge(rt, "BorderTop", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, 2f), color);
+        Edge(rt, "BorderBottom", new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 2f), color);
+        Edge(rt, "BorderLeft", new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(0f, 0.5f), new Vector2(2f, 0f), color);
+        Edge(rt, "BorderRight", new Vector2(1f, 0f), new Vector2(1f, 1f), new Vector2(1f, 0.5f), new Vector2(2f, 0f), color);
+    }
+
+    static void Edge(RectTransform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Vector2 pivot, Vector2 size, Color color)
+    {
+        Image img = NewImage(parent, name, color);
+        RectTransform rt = img.rectTransform;
+        rt.anchorMin = anchorMin;
+        rt.anchorMax = anchorMax;
+        rt.pivot = pivot;
+        rt.anchoredPosition = Vector2.zero;
+        rt.sizeDelta = size;
     }
 
     // Fondo oscuro que tapa todo el juego
