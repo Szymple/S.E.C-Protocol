@@ -255,6 +255,7 @@ GameObject:
   - component: {fileID: 4318691856820142032}
   - component: {fileID: 6219356803693043268}
   - component: {fileID: 7297045519593612198}
+  - component: {fileID: 7007384247833772543}
   m_Layer: 9
   m_Name: Soldado
   m_TagString: Enemy
@@ -360,7 +361,19 @@ MonoBehaviour:
       m_Calls: []
   OnDeath:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7007384247833772543}
+        m_TargetAssemblyTypeName: OrbDropper, Assembly-CSharp
+        m_MethodName: Drop
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6219356803693043268
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -495,6 +508,26 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &7007384247833772543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4605728055333901434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d4989791cd572c45babcd8aadcbc405, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ammoOrbPrefab: {fileID: 2678509785416159632, guid: 71608cdaef738a54db0e8a3cfc2aa7a3,
+    type: 3}
+  healthOrbPrefab: {fileID: 6031517163510475537, guid: a2d49b82bcbb1654fba8b5a048e36fcf,
+    type: 3}
+  dropChance: 0.75
+  ammoChance: 0.5
+  maxOrbs: 12
+  spawnHeight: 0.8
 --- !u!1 &6501159758617798156
 GameObject:
   m_ObjectHideFlags: 0

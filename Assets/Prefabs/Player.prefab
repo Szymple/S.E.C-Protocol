@@ -74,7 +74,7 @@ GameObject:
   - component: {fileID: 2449948678391191099}
   - component: {fileID: 8254166801456430679}
   m_Layer: 8
-  m_Name: Pistola
+  m_Name: Pistol
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -221,7 +221,7 @@ MonoBehaviour:
   minTimeBetweenClicks: 0.15
   hitMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 1011
   maxAmmo: 12
   reloadTime: 1
   infiniteReserve: 1
@@ -436,7 +436,7 @@ MonoBehaviour:
   minTimeBetweenClicks: 0.08
   hitMask:
     serializedVersion: 2
-    m_Bits: 759
+    m_Bits: 755
   maxAmmo: 35
   reloadTime: 1.2
   infiniteReserve: 0
@@ -800,7 +800,7 @@ MonoBehaviour:
   minTimeBetweenClicks: 0.15
   hitMask:
     serializedVersion: 2
-    m_Bits: 759
+    m_Bits: 755
   maxAmmo: 25
   reloadTime: 1.5
   infiniteReserve: 0
