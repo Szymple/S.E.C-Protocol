@@ -242,8 +242,11 @@ public class PlayerController : MonoBehaviour
             // el mouse no se multiplica por Time.deltaTime
             float deltaTimeMultiplier = IsCurrentDeviceMouse ? 1.0f : Time.deltaTime;
 
-            _cinemachineTargetYaw += _input.look.x * deltaTimeMultiplier;
-            _cinemachineTargetPitch += _input.look.y * deltaTimeMultiplier;
+            // NUEVO (Payaso): mouse invertido (arriba = abajo, izquierda = derecha)
+            float invert = (_status != null && _status.IsInverted) ? -1f : 1f;
+
+            _cinemachineTargetYaw += _input.look.x * deltaTimeMultiplier * invert;
+            _cinemachineTargetPitch += _input.look.y * deltaTimeMultiplier * invert;
         }
 
         _cinemachineTargetYaw = ClampAngle(_cinemachineTargetYaw, float.MinValue, float.MaxValue);
@@ -340,6 +343,10 @@ public class PlayerController : MonoBehaviour
         if (hasMoveInput)
         {
             Vector3 inputDirection = new Vector3(_input.move.x, 0.0f, _input.move.y).normalized;
+
+            // NUEVO (Payaso): movimientos invertidos (W hacia atrás, A hacia la derecha...)
+            if (_status != null && _status.IsInverted) inputDirection = -inputDirection;
+
             _lastMoveDirection = Quaternion.Euler(0.0f, _cinemachineTargetYaw, 0.0f) * inputDirection;
         }
 

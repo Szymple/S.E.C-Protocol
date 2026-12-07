@@ -6,10 +6,12 @@ public class PlayerStatusEffects : MonoBehaviour
     [SerializeField] private float slowMultiplier = 1f;
     [SerializeField] private float slowTimer;
     [SerializeField] private float stunTimer;
+    [SerializeField] private float invertTimer; // NUEVO (Payaso)
 
     // Datos para el PlayerController y el HUD
     public bool IsSlowed => slowTimer > 0f;
     public bool IsStunned => stunTimer > 0f;
+    public bool IsInverted => invertTimer > 0f; // NUEVO (Payaso)
 
     // 1 = normal, 0.5 = mitad de velocidad, 0 = no se mueve
     public float SpeedMultiplier
@@ -26,6 +28,7 @@ public class PlayerStatusEffects : MonoBehaviour
     {
         if (slowTimer > 0f) slowTimer -= Time.deltaTime;
         if (stunTimer > 0f) stunTimer -= Time.deltaTime;
+        if (invertTimer > 0f) invertTimer -= Time.deltaTime; // NUEVO (Payaso)
     }
 
     // Hielo: multiplier 0.5 = camina a la mitad de velocidad
@@ -41,10 +44,23 @@ public class PlayerStatusEffects : MonoBehaviour
         stunTimer = Mathf.Max(stunTimer, duration);
     }
 
+    // NUEVO (Payaso): movimientos invertidos (W hacia atrás, A hacia la derecha...)
+    public void ApplyInvert(float duration)
+    {
+        invertTimer = Mathf.Max(invertTimer, duration);
+    }
+
+    // NUEVO (Payaso): quitar solo los movimientos invertidos
+    public void ClearInvert()
+    {
+        invertTimer = 0f;
+    }
+
     // Quitar todos los efectos
     public void ClearEffects()
     {
         slowTimer = 0f;
         stunTimer = 0f;
+        invertTimer = 0f; // NUEVO (Payaso)
     }
 }
