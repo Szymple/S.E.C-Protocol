@@ -1932,6 +1932,13 @@ MonoBehaviour:
   - {fileID: 1813003958}
   spawnRate: 1
   maxAlive: 10
+  magePrefab: {fileID: 4605728055333901434, guid: 9e054426e50681340837f2aff38bbe2b,
+    type: 3}
+  mageChance: 0.3
+  mageStartWave: 2
+  clownPrefab: {fileID: 0}
+  clownStartWave: 5
+  clownWavesPerExtra: 3
   timeBetweenWaves: 5
   victoryWave: 10
   healthIncrease: 2
@@ -1952,7 +1959,9 @@ MonoBehaviour:
   enemiesInWave: 0
   spawnedThisWave: 0
   killedThisWave: 0
-  currentEnemyHealth: 0
+  healthBonus: 0
+  clownsInWave: 0
+  clownsSpawnedThisWave: 0
   hasWon: 0
 --- !u!4 &172330468
 Transform:

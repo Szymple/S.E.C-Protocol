@@ -146,6 +146,7 @@ public class PlayerController : MonoBehaviour
     private CharacterController _controller;
     private PlayerInputs _input;
     private GameObject _mainCamera;
+    private PlayerStatusEffects _status; // NUEVO (Mago): hielo y paralización
 
     private const float _threshold = 0.01f;
     private bool _hasAnimator;
@@ -177,6 +178,7 @@ public class PlayerController : MonoBehaviour
         _hasAnimator = TryGetComponent(out _animator);
         _controller = GetComponent<CharacterController>();
         _input = GetComponent<PlayerInputs>();
+        _status = GetComponent<PlayerStatusEffects>(); // NUEVO (Mago)
 #if ENABLE_INPUT_SYSTEM
         _playerInput = GetComponent<PlayerInput>();
 #else
@@ -307,6 +309,9 @@ public class PlayerController : MonoBehaviour
 
         if (!hasMoveInput) targetSpeed = 0.0f;
 
+        // NUEVO (Mago): hielo (más lento) o paralización (quieto)
+        if (_status != null) targetSpeed *= _status.SpeedMultiplier;
+
         float currentHorizontalSpeed = new Vector3(_controller.velocity.x, 0.0f, _controller.velocity.z).magnitude;
         float speedOffset = 0.1f;
         float inputMagnitude = _input.analogMovement ? _input.move.magnitude : 1f;
@@ -421,7 +426,10 @@ public class PlayerController : MonoBehaviour
             bool canGroundJump = Grounded && _jumpTimeoutDelta <= 0.0f && !IsCrouching;
             bool canAirJump = !Grounded && _jumpsUsed < MaxJumps;
 
-            if (canGroundJump || canAirJump)
+            // NUEVO (Mago): paralizado no puede saltar
+            bool isStunned = _status != null && _status.IsStunned;
+
+            if ((canGroundJump || canAirJump) && !isStunned)
             {
                 // velocidad necesaria para llegar a JumpHeight: raíz de (altura * -2 * gravedad)
                 _verticalVelocity = Mathf.Sqrt(JumpHeight * -2f * Gravity);
