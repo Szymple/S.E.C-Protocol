@@ -5242,6 +5242,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 408649319}
   m_CullTransparentMesh: 1
+--- !u!1 &413076470
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 413076472}
+  - component: {fileID: 413076471}
+  m_Layer: 0
+  m_Name: DayNight
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &413076471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 413076470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e030b01cb4937fb4e9536fa698dafd79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dayChance: 0.5
+  sunLight: {fileID: 0}
+  daySkybox: {fileID: 2100000, guid: 942493cf236285a4cb5cf27507420d3a, type: 2}
+  dayLightColor: {r: 1, g: 0.96, b: 0.88, a: 1}
+  dayLightIntensity: 1.2
+  dayLightRotation: {x: 50, y: -30, z: 0}
+  dayAmbientIntensity: 1
+  nightSkybox: {fileID: 2100000, guid: 83d062886c6728943a45a0b4228ee157, type: 2}
+  nightLightColor: {r: 0.55, g: 0.65, b: 1, a: 1}
+  nightLightIntensity: 0.35
+  nightLightRotation: {x: 30, y: 150, z: 0}
+  nightAmbientIntensity: 0.45
+  isDay: 0
+--- !u!4 &413076472
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 413076470}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.92999995, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &414449722
 GameObject:
   m_ObjectHideFlags: 0
@@ -26660,3 +26717,4 @@ SceneRoots:
   - {fileID: 1299191023}
   - {fileID: 1781456333}
   - {fileID: 1771757826}
+  - {fileID: 413076472}
