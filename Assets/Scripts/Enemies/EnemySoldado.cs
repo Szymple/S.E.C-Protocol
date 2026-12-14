@@ -1,10 +1,10 @@
-using System.Collections; // NUEVO: para la corrutina del láser
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
 [RequireComponent(typeof(NavMeshAgent))]
 [RequireComponent(typeof(Health))]
-[RequireComponent(typeof(LineRenderer))] // NUEVO: el láser
+[RequireComponent(typeof(LineRenderer))]
 public class EnemySoldado : MonoBehaviour
 {
     [Header("Movimiento")]
@@ -43,7 +43,7 @@ public class EnemySoldado : MonoBehaviour
     [Tooltip("Con qué capas chocan sus balas. Quitar la capa Enemy")]
     public LayerMask hitMask = ~0;
 
-    // NUEVO: láser
+    // láser
     [Header("Láser")]
     [Tooltip("Cuánto tiempo se ve el láser")]
     public float shotDuration = 0.07f;
@@ -63,8 +63,9 @@ public class EnemySoldado : MonoBehaviour
     // componentes propios
     private NavMeshAgent _agent;
     private Health _health;
-    private LineRenderer _laserLine;            // NUEVO: el láser
-    private WaitForSeconds _shotDurationWait;   // NUEVO: cuánto se ve el láser
+    private LineRenderer _laserLine;            // el láser
+    private WaitForSeconds _shotDurationWait;   // cuánto se ve el láser
+    private EnemyAnimator _enemyAnimator;       // animaciones del modelo
 
     // jugador
     private Transform _player;
@@ -81,10 +82,13 @@ public class EnemySoldado : MonoBehaviour
         _agent = GetComponent<NavMeshAgent>();
         _health = GetComponent<Health>();
 
-        // NUEVO: tomar el láser y empezar con él apagado
+        // tomar el láser y empezar con él apagado
         _laserLine = GetComponent<LineRenderer>();
         _laserLine.enabled = false;
         _shotDurationWait = new WaitForSeconds(shotDuration);
+
+        // tomar el script de animaciones
+        _enemyAnimator = GetComponent<EnemyAnimator>();
 
         // Escuchar el "timbre" de muerte de mi propia vida
         _health.OnDeath.AddListener(HandleDeath);
@@ -97,7 +101,6 @@ public class EnemySoldado : MonoBehaviour
         _ammo = magazineSize;
 
         // Encontrar al jugador UNA vez y guardar la referencia
-        
         GameObject playerObj = GameObject.FindWithTag("Player");
         if (playerObj != null)
         {
@@ -217,14 +220,17 @@ public class EnemySoldado : MonoBehaviour
         // por el margen, para que algunas balas fallen
         direction = (direction + Random.insideUnitSphere * inaccuracy).normalized;
 
-        // NUEVO: el láser empieza en el FirePoint y se muestra un instante
+        // animación de disparo
+        if (_enemyAnimator != null) _enemyAnimator.PlayAttack();
+
+        // el láser empieza en el FirePoint y se muestra un instante
         _laserLine.SetPosition(0, origin);
         StartCoroutine(ShotEffect());
 
         if (Physics.Raycast(origin, direction, out RaycastHit hit, attackRange, hitMask, QueryTriggerInteraction.Ignore))
         {
             Debug.DrawLine(origin, hit.point, Color.red, 0.2f);
-            _laserLine.SetPosition(1, hit.point); // NUEVO: el láser termina donde pegó
+            _laserLine.SetPosition(1, hit.point); // el láser termina donde pegó
 
             if (IsPlayer(hit.transform) && _playerHealth != null)
             {
@@ -234,11 +240,11 @@ public class EnemySoldado : MonoBehaviour
         else
         {
             Debug.DrawRay(origin, direction * attackRange, Color.yellow, 0.2f);
-            _laserLine.SetPosition(1, origin + direction * attackRange); // NUEVO: si no pegó, llega hasta el alcance
+            _laserLine.SetPosition(1, origin + direction * attackRange); // si no pegó, llega hasta el alcance
         }
     }
 
-    // NUEVO: mostrar el láser un instante y apagarlo
+    // mostrar el láser un instante y apagarlo
     private IEnumerator ShotEffect()
     {
         _laserLine.enabled = true;
@@ -283,7 +289,7 @@ public class EnemySoldado : MonoBehaviour
         _state = State.Dead;
         StopMoving();
         _agent.enabled = false;
-        _laserLine.enabled = false; // NUEVO: apagar el láser al morir
+        _laserLine.enabled = false; // apagar el láser al morir
 
         Collider col = GetComponent<Collider>();
         if (col != null) col.enabled = false;

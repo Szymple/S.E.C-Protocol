@@ -44,6 +44,7 @@ public class EnemyMago : MonoBehaviour
     // componentes propios
     private NavMeshAgent _agent;
     private Health _health;
+    private EnemyAnimator _enemyAnimator; // animaciones del modelo
 
     // jugador
     private Transform _player;
@@ -58,6 +59,9 @@ public class EnemyMago : MonoBehaviour
     {
         _agent = GetComponent<NavMeshAgent>();
         _health = GetComponent<Health>();
+
+        // tomar el script de animaciones
+        _enemyAnimator = GetComponent<EnemyAnimator>();
 
         // Escuchar el "timbre" de muerte de mi propia vida
         _health.OnDeath.AddListener(HandleDeath);
@@ -171,6 +175,9 @@ public class EnemyMago : MonoBehaviour
         // Elegir un hechizo al azar
         MagicProjectile prefab = spellPrefabs[Random.Range(0, spellPrefabs.Length)];
         if (prefab == null) return;
+
+        // animación de lanzar hechizo
+        if (_enemyAnimator != null) _enemyAnimator.PlayAttack();
 
         Vector3 origin = GetFireOrigin();
         Vector3 direction = GetPlayerAimPoint() - origin;

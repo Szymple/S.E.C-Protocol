@@ -17,7 +17,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4911010300242476742
 Transform:
   m_ObjectHideFlags: 0
@@ -131,7 +131,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1416787951455234618}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -255,6 +255,7 @@ GameObject:
   - component: {fileID: 4318691856820142032}
   - component: {fileID: 7007384247833772543}
   - component: {fileID: 3796451164899210473}
+  - component: {fileID: 8877853858603763776}
   m_Layer: 9
   m_Name: Mago
   m_TagString: Enemy
@@ -275,6 +276,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 2259266972618184673}
   - {fileID: 7763213466473842524}
   - {fileID: 4911010300242476742}
   - {fileID: 3898714502862321014}
@@ -314,7 +316,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 2.5
+  m_Speed: 0.2
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 360
@@ -373,6 +375,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 8877853858603763776}
+        m_TargetAssemblyTypeName: EnemyAnimator, Assembly-CSharp
+        m_MethodName: PlayDeath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &7007384247833772543
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -418,8 +432,23 @@ MonoBehaviour:
   hitMask:
     serializedVersion: 2
     m_Bits: 503
-  deathDelay: 0.3
+  deathDelay: 2.5
   _state: 0
+--- !u!114 &8877853858603763776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4605728055333901434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2a1545123708f2409590b0b2a9b694f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animator: {fileID: 5312747293572599195}
+  agent: {fileID: 2164308083416981868}
+  speedDamp: 0.1
 --- !u!1 &6501159758617798156
 GameObject:
   m_ObjectHideFlags: 0
@@ -769,3 +798,93 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5066373742792741997}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1787997402529050634
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5066373742792741997}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 7d2c74575bcc51d47bbbeec89cd97fe4,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d2c74575bcc51d47bbbeec89cd97fe4,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d2c74575bcc51d47bbbeec89cd97fe4,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d2c74575bcc51d47bbbeec89cd97fe4,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d2c74575bcc51d47bbbeec89cd97fe4,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d2c74575bcc51d47bbbeec89cd97fe4,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d2c74575bcc51d47bbbeec89cd97fe4,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d2c74575bcc51d47bbbeec89cd97fe4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d2c74575bcc51d47bbbeec89cd97fe4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7d2c74575bcc51d47bbbeec89cd97fe4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7d2c74575bcc51d47bbbeec89cd97fe4,
+        type: 3}
+      propertyPath: m_Name
+      value: Mago
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 7d2c74575bcc51d47bbbeec89cd97fe4,
+        type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: c728dd7c28e97344185db873a75d7e2c, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 7d2c74575bcc51d47bbbeec89cd97fe4,
+        type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7d2c74575bcc51d47bbbeec89cd97fe4, type: 3}
+--- !u!4 &2259266972618184673 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7d2c74575bcc51d47bbbeec89cd97fe4,
+    type: 3}
+  m_PrefabInstance: {fileID: 1787997402529050634}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &5312747293572599195 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 7d2c74575bcc51d47bbbeec89cd97fe4,
+    type: 3}
+  m_PrefabInstance: {fileID: 1787997402529050634}
+  m_PrefabAsset: {fileID: 0}
