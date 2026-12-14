@@ -27299,16 +27299,41 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1741663301108655852, guid: a7430fea632d8e840bb8eaf828c9d54e,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: ebcccf1cec04c1047969023b6cfb1ef2, type: 2}
+    - target: {fileID: 2629757572242044274, guid: a7430fea632d8e840bb8eaf828c9d54e,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: ebcccf1cec04c1047969023b6cfb1ef2, type: 2}
     - target: {fileID: 2697513826732320645, guid: a7430fea632d8e840bb8eaf828c9d54e,
         type: 3}
       propertyPath: m_Name
       value: Arena
       objectReference: {fileID: 0}
+    - target: {fileID: 6115835953044199197, guid: a7430fea632d8e840bb8eaf828c9d54e,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: ebcccf1cec04c1047969023b6cfb1ef2, type: 2}
     - target: {fileID: 6644487473849855980, guid: a7430fea632d8e840bb8eaf828c9d54e,
         type: 3}
       propertyPath: obstaclePercent
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 7173669418493437725, guid: a7430fea632d8e840bb8eaf828c9d54e,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: ebcccf1cec04c1047969023b6cfb1ef2, type: 2}
+    - target: {fileID: 7509203424969536766, guid: a7430fea632d8e840bb8eaf828c9d54e,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 4476e492908c98e42aed161418bf48f6, type: 2}
     - target: {fileID: 9094038110027903602, guid: a7430fea632d8e840bb8eaf828c9d54e,
         type: 3}
       propertyPath: m_LocalPosition.x
