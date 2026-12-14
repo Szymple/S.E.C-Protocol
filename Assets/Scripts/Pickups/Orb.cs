@@ -71,6 +71,9 @@ public class Orb : MonoBehaviour
             health.HealPercent(healPercent);
         }
 
+        // Sonido de recoger
+        if (SoundManager.Instance != null) SoundManager.Instance.PlayPickup();
+
         Destroy(gameObject);
     }
 }
