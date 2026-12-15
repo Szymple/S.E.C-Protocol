@@ -214,7 +214,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1235e0789417a5542a0cb10b3ba6ba80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  weaponName: Pistola
+  weaponName: Pistol
   damage: 10
   range: 100
   fireRate: 1
