@@ -67,6 +67,12 @@ public class ScreenEffects : MonoBehaviour
     [Tooltip("Grados que gira la cámara (180 = de cabeza)")]
     [Range(0f, 180f)] public float upsideDownAngle = 180f;
 
+    [Tooltip("Contenedor del HUD (HUDContent) que gira junto con la cámara")]
+    public RectTransform hudContent;
+
+    [Tooltip("Marcar si el HUD gira hacia el lado contrario que la cámara")]
+    public bool invertHudRotation = false;
+
     // Acceso directo para el Payaso
     public static ScreenEffects Instance { get; private set; }
 
@@ -280,6 +286,14 @@ public class ScreenEffects : MonoBehaviour
         // Dutch = giro de la cámara en grados (Unity Technologies, Cinemachine LensSettings)
         if (playerCamera != null)
             playerCamera.m_Lens.Dutch = upsideDownAngle * fade;
+
+        // El HUD gira igual que la cámara
+        if (hudContent != null)
+        {
+            float hudAngle = upsideDownAngle * fade;
+            if (invertHudRotation) hudAngle = -hudAngle;
+            hudContent.localEulerAngles = new Vector3(0f, 0f, hudAngle);
+        }
     }
 
     // Apagar efectos
@@ -335,6 +349,9 @@ public class ScreenEffects : MonoBehaviour
 
             case Effect.UpsideDown:
                 if (playerCamera != null) playerCamera.m_Lens.Dutch = 0f;
+
+                // HUD derecho otra vez
+                if (hudContent != null) hudContent.localEulerAngles = Vector3.zero;
                 break;
 
             case Effect.InvertedControls:

@@ -839,6 +839,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Payaso
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a9cba18f57ec67448a749a883446668a,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: a9cba18f57ec67448a749a883446668a,
         type: 3}
       propertyPath: m_Controller
